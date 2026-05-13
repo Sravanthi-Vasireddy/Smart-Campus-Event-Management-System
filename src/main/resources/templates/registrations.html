@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registrations</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #74ebd5, #9face6);
+            text-align: center;
+        }
+        
+        .delete-btn {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+    padding:8px 15px;
+    margin-top: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.delete-btn:hover {
+    background-color: #45a049;
+}
+h2 {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    margin-top: 30px;
+    border-radius: 5px;
+}
+
+    </style>
+</head>
+
+<body>
+
+<h2>Registered Students</h2>
+
+<div style="display:flex; flex-wrap:wrap; justify-content:center;">
+
+    <div th:each="r : ${list}" 
+         style="background:white; width:250px; margin:15px; padding:15px;
+                border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.2);">
+
+        <h3 th:text="${r.studentName}"></h3>
+        
+        
+        <p>
+           👤 Name: <span th:text="${r.studentName}"></span>
+        </p>
+
+        <p>
+            🎉 Event: <span th:text="${r.eventName}"></span>
+        </p>
+        
+        <p>
+            📅 Date: <span th:text="${r.date}"></span>
+        </p>
+        
+         <p>
+            ⏰ Time: <span th:text="${r.time}"></span>
+        </p>
+        <a th:href="@{/delete-registration/{id}(id=${r.id})}" class="delete-btn">
+    Delete
+</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

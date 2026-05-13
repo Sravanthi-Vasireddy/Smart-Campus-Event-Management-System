@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Events</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #9face6);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 30px;
+        }
+
+        a {
+            color: white;
+            background-color: #4CAF50;
+            padding: 8px 12px;
+            margin: 5px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        a:hover {
+            background-color: #45a049;
+        }
+
+        .event-card {
+            background: white;
+            width: 250px;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .events-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        h2 {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    margin-top: 30px;
+    border-radius: 5px;
+}
+    </style>
+</head>
+
+<body>
+
+<!-- Popup message (shows only once) -->
+<script th:if="${message}">
+    alert('[[${message}]]');
+</script>
+
+<!-- Navigation -->
+<div style="text-align:center; margin-top:20px;">
+    <a href="/home">Home</a>
+    <a href="/add">Add Event</a>
+    <a href="/register">Register</a>
+    <a href="/registrations">View Registrations</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<h2>Upcoming Events</h2>
+
+<!-- Events List -->
+<div class="events-container">
+
+    <div th:each="e : ${events}" class="event-card">
+
+        <h3 th:text="${e.name}" style="color:#333;"></h3>
+
+        <p>
+            📅 Date: <span th:text="${e.date}"></span>
+        </p>
+
+        <p>
+            📍 Location: <span th:text="${e.location}"></span>
+        </p>
+
+        <p>
+            📌 Status: <span th:text="${e.status}"></span>
+        </p>
+
+        <a th:href="@{/delete/{id}(id=${e.id})}">Delete</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

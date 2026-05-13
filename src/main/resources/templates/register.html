@@ -1,0 +1,87 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #74ebd5, #9face6);
+        margin: 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    h2 {
+        color: #333;
+        margin-top: 30px;
+    }
+
+    form {
+        background: white;
+        padding: 25px;
+        margin: 40px auto;
+        width: 320px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #45a049;
+    }
+
+    a {
+        color: #333;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+    h2 {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    margin-top: 30px;
+    border-radius: 5px;
+}
+</style>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+</head>
+<body>
+
+<h2>Register for Event</h2>
+
+<form action="/register" method="post">
+    Student Name: <input type="text" name="studentName"><br><br>
+    Event Name: <input type="text" name="eventName"><br><br>
+    Date: <input type="date" name="date"><br><br>
+    Time: <input type="time" name="time"><br><br>
+
+    Email: <input type="email" name="email" required><br><br>
+
+    <button type="submit">Register</button>
+</form>
+
+</body>
+</html>
